@@ -33,11 +33,15 @@ This is a pretty clean dataset and works decently in my efforts. We need more, b
 Some of the captions will exceed the token length of 256. You will need to trim these or throw them out in your DataLoader.
 
 images: `wget https://www.dropbox.com/s/dpqqewh7kum36vp/open_images_256.tar.gz`
+
 captions: `wget https://www.dropbox.com/s/o33hxj3azn185sw/open_images_v6_captions_1.tar.gz`
 
 
 ## COCO 2017 (~200,000 images) 
+This one was all @awilson - https://github.com/lucidrains/DALLE-pytorch/issues/80#issuecomment-799898611
+
 Training set downscaled to 256px. Captions in the folder.
+
 `wget https://www.dropbox.com/s/dtjjz9cpenmpowr/train2017.zip`
 
 
