@@ -1,4 +1,4 @@
-## Training DALL-E Pytorch Sparse Attention and Multi-GPU Using Deepspeed on Vast.ai
+## MS Deepspeed Sparse Attention:
 
 WIP
 
