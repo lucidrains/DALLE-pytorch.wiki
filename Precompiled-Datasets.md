@@ -3,8 +3,7 @@ I can't guarantee that these links will stay up - but for now please chime in an
 
 
 This is a list of datasets which I have downloaded - downsized to 256px and had their captions placed in a .txt file next to their respective 
-
-image (as per the default DataLoader in `train_dalle.py`. Please check the specifics of each one though - in particular WIT doesn't have captions yet but has a filename which contains the article title.
+ image (as per the default DataLoader in `train_dalle.py`. Please check the specifics of each one though - in particular WIT doesn't have captions yet but has a filename which contains the article title.
 
 
 
