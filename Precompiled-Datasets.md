@@ -18,7 +18,7 @@ wget https://www.dropbox.com/s/k318w1jgotoor5h/virtual_genome_images_256px.tar.g
 mkdir virtual_genome;
 tar -xf virtual_genome_images_256px.tar.gz --directory=virtual_genome
 ```
-## **Virtual Genome *Region Descriptions* (~100K captions)**
+### **Virtual Genome *Region Descriptions* (~100K captions)**
 
 Place this in the same folder as your images if you want to use the default DataLoader with this dataset.
 ```
