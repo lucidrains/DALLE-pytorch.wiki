@@ -1,0 +1,1 @@
+![Vast.ai Configuration](https://cdn.discordapp.com/attachments/826627897157484575/826700758279651338/docker_image.png)
