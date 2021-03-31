@@ -1,4 +1,12 @@
-This is a list of datasets which I have downloaded - downsized to 256px and had their captions placed in a .txt file next to their respective image (as per the default DataLoader in `train_dalle.py`. Please check the specifics of each one though - in particular WIT doesn't have captions yet but has a filename which contains the article title.
+I can't guarantee that these links will stay up - but for now please chime in and let me know if they aren't working for you. I may need to set them as public again.
+
+
+
+This is a list of datasets which I have downloaded - downsized to 256px and had their captions placed in a .txt file next to their respective 
+
+image (as per the default DataLoader in `train_dalle.py`. Please check the specifics of each one though - in particular WIT doesn't have captions yet but has a filename which contains the article title.
+
+
 
 ## **(en) 'WIT 380K Small' (~380k images/~24GiB)**
 380k WIT images resized to 256 px and jpeg compressed at 95% with mogrify
