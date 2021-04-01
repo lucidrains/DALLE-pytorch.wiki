@@ -5,7 +5,7 @@ This is a list of datasets which I have downloaded - downsized to 256px and had 
 
 
 I'll start with my favorite one (although perhaps the least useful one in this case):
-## OpenAI's DALL-E Blog Post CDN Images (~1.1 million images)
+## OpenAI's DALL-E Blog Post CDN Images (~1.1 million image-text pairs)
 
 This dataset was really fun to collect. I understand it's a bunch of generations made with dall-e and it has problems with lack of diversity, but it took essentially all the tools I've learned so far to put it together. Digging through their blog post, inspecting the network traffic - finding the obscured/minified JavaScript they were using to pull up those images - and then finally realizing - woah, there's 1.1 million of these things. 
 
