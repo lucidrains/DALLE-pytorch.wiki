@@ -7,10 +7,6 @@ This is a list of datasets which I have downloaded - downsized to 256px and had 
 I'll start with my favorite one (although perhaps the least useful one in this case):
 ## OpenAI's DALL-E Blog Post CDN Images (~1.1 million image-text pairs) https://openai.com/blog/dall-e/
 
-This dataset was really fun to collect. I understand it's a bunch of generations made with dall-e and it has problems with lack of diversity, but it took essentially all the tools I've learned so far to put it together. Digging through their blog post, inspecting the network traffic - finding the obscured/minified JavaScript they were using to pull up those images - and then finally realizing - woah, there's 1.1 million of these things. Then back to my linux environment for some ImageMagick and archiving, and finally I figured out how to run, train, and inspect the results with my more recent pytorch skills. 
-
-I'm sure this was dumb and they released it more officially to people in the know, or whatever. They obviously have decent permissions configured on their setup and I imagine this made it easier to share results for peer review. _anyway_ lemme know if you use it. I think something like the CUB result on the mannequins alone in this set (1/32 of the whole dataset) would generalize really well with the parameters from the CUB result. 
-
 images: `wget https://www.dropbox.com/s/a4jx0pe6oc1e5r7/openai_dalle_gen.tar.gz`
 
 captions: `wget https://www.dropbox.com/s/p2axzlxslh0z07z/blog_captions.tar.gz`
