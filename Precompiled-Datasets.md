@@ -12,11 +12,12 @@ This dataset was really fun to collect. I understand it's a bunch of generations
 I'm sure this was dumb and they released it more officially to people in the know, or whatever. They obviously have decent permissions configured on their setup and I imagine this made it easier to share results for peer review. _anyway_ lemme know if you use it. I think something like the CUB result on the mannequins alone in this set (1/32 of the whole dataset) would generalize really well with the parameters from the CUB result. 
 
 images: `wget https://www.dropbox.com/s/a4jx0pe6oc1e5r7/openai_dalle_gen.tar.gz`
+
 captions: `wget https://www.dropbox.com/s/p2axzlxslh0z07z/blog_captions.tar.gz`
 
 
 ## **(en) 'WIT 380K Small' (~380k images/~24GiB)**
-380k WIT images resized to 256 px and jpeg compressed at 95% with mogrify
+380k Wikepedia Image Text images resized to 256 px and jpeg compressed at 95% with mogrify
 
 ```bash
 wget https://www.dropbox.com/s/qrufasneaduttmc/wit_en_small_380k.tar.gz;
