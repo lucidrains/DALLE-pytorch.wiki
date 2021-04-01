@@ -17,7 +17,7 @@ captions: `wget https://www.dropbox.com/s/p2axzlxslh0z07z/blog_captions.tar.gz`
 
 
 ## **(en) 'WIT 380K Small' (~380k images/~24GiB)**
-380k Wikepedia Image Text images resized to 256 px and jpeg compressed at 95% with mogrify
+380k Wikepedia Image Text images resized to 256 px and jpeg compressed at 95% with mogrify. Just the english captions unfortunately. We had plans to introduce translation from other languages but they were scrapped after the announcement of larger existing efforts. 
 
 ```bash
 wget https://www.dropbox.com/s/qrufasneaduttmc/wit_en_small_380k.tar.gz;
