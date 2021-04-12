@@ -67,7 +67,15 @@ You should now run all training sessions with `deepspeed` instead of `python` if
 
 ## Train with `ZeRO` by modifying `deepspeed_config`:
 Zero stages 1-3 have been confirmed to work (for us) when using `V100`, `A100`, `RTX3090`:
+
+
+
+## FP16
+
+To use floating-point-16, simply pass `--fp16` to `train_dalle.py`
+
 `deepspeed train_dalle.py --image_text_folder=/path/to/your/dataset --distributed_backend --deepspeed --fp16`
+
 
 ### Stage 1
 
@@ -82,12 +90,6 @@ deepspeed_config = {
     "zero_optimization": {
         "stage": 2,
         "cpu_offload": True
-    },
-    "optimizer": {
-        "type": "FusedAdam",
-        "params": {
-            "lr": LEARNING_RATE,
-        },
     },
     'train_batch_size': BATCH_SIZE,
     'gradient_clipping': GRAD_CLIP_NORM,
