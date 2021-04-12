@@ -21,9 +21,9 @@ When in doubt - and if you don't need the VRAM/runtime savings, train with:
 attn_types = ('full')
 ```
 
-Sparse Attention - Requires CUDA 10.1 and a V100 GPU (for now)
+Sparse Attention - Requires CUDA 10.1 and a V100 GPU (for now):
 
-
+[[Install Deepspeed]](https://github.com/lucidrains/DALLE-pytorch/wiki/Deepspeed-Installation)
 ```python
 dalle = DALLE(
     # ...
