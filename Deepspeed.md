@@ -73,4 +73,25 @@ Zero stages 1-3 have been confirmed to work (for us) when using `V100`, `A100`, 
 
 ### Stage 2
 
+Stage 2 will try to use gradient_accumulate in order to fill up the VRAM of each GPU more effectively.
+You may also optionally enable `cpu_offload` at this point in order to use the CPU-based Adam which deepspeed provides.
+
+deepspeed_utils.check_batch_size(BATCH_SIZE)
+deepspeed_config = {
+    "zero_optimization": {
+        "stage": 2,
+        "cpu_offload": True
+    },
+    "optimizer": {
+        "type": "FusedAdam",
+        "params": {
+            "lr": LEARNING_RATE,
+        },
+    },
+    'train_batch_size': BATCH_SIZE,
+    'gradient_clipping': GRAD_CLIP_NORM,
+    'fp16': {
+        'enabled': args.fp16,
+    },
+}
 ### Stage 3
