@@ -1,13 +1,4 @@
-### Sparse Attention (MS deepspeed)
-
-```python
-dalle = DALLE(
-    # ...
-    attn_types = ('sparse')  # cycles between these four types of attention
-)
-
-
-### Other attetion layers:
+## Training with attention
 
 By default `DALLE` will use full attention for all layers, but you can specify the attention type per layer as follows.
 
@@ -22,3 +13,19 @@ dalle = DALLE(
     attn_types = ('full', 'axial_row', 'axial_col', 'conv_like')  # cycles between these four types of attention
 )
 ```
+
+Each different type is an attempt at replicating the scant details regarding the matter from OpenAI. 
+
+When in doubt - and if you don't need the VRAM/runtime savings, train with:
+```python
+attn_types = ('full')
+```
+
+Sparse Attention - Requires CUDA 10.1 and a V100 GPU (for now)
+
+
+```python
+dalle = DALLE(
+    # ...
+    attn_types = ('sparse')  # cycles between these four types of attention
+)
