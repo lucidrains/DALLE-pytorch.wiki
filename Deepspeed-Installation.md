@@ -17,23 +17,25 @@ pip install triton
 cd ~
 ```
 
-### Conda
+Then you may either use conda or `pip`:
+
+1. Conda
 ```bash
 #!/bin/bash
 
-conda create -n dalle_pytorch_afiaka87 python=3.7
-conda activate dalle_pytorch_afiaka87
+conda create -n dalle_env python=3.7
+conda activate dalle_env
 conda install pytorch==1.6.0 torchvision==0.7.0 cudatoolkit=10.1 -c pytorch
 pip install "git+https://github.com:lucidrains/DALLE-pytorch.git"
 ```
 
-### Pip
+2. Pip
 ```bash
 #!/bin/bash
 
 python -m pip install virtualenv
-python -m virtualenv -p=python3.7 ~/.virtualenvs/dalle_pytorch_afiaka87
-source ~/.virtualenvs/dalle_pytorch_afiaka87/bin/activate
+python -m virtualenv -p=python3.7 ~/.virtualenvs/dalle_env
+source ~/.virtualenvs/dalle_env/bin/activate
 # Make sure your terminal shows that you're inside the virtual environment - and then run:
 pip install torch==1.6.0+cu101 torchvision==0.7.0+cu101 -f https://download.pytorch.org/whl/torch_stable.html
 pip install "git+https://github.com:lucidrains/DALLE-pytorch.git"
