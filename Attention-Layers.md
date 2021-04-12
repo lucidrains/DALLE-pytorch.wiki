@@ -24,7 +24,9 @@ attn_types = ('full')
 
 ### Sparse Attention - Requires CUDA 10.1 and a V100 GPU (for now):
 If you _can_ meet these requirements - this is worth the install.
+
 [[Install Deepspeed]](https://github.com/lucidrains/DALLE-pytorch/wiki/Deepspeed-Installation)
+
 ```python
 dalle = DALLE(
     # ...
