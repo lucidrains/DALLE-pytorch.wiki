@@ -1,3 +1,7 @@
+## Deepspeed Sparse Attention
+
+You can also train with Microsoft Deepspeed's <a href="https://www.deepspeed.ai/news/2020/09/08/sparse-attention.html">Sparse Attention</a>, with any combination of dense and sparse attention that you'd like. However, you will have to endure the installation process.
+
 ## Dependencies
 - llvm-9-dev
 - cmake
@@ -40,3 +44,33 @@ source ~/.virtualenvs/dalle_env/bin/activate
 pip install torch==1.6.0+cu101 torchvision==0.7.0+cu101 -f https://download.pytorch.org/whl/torch_stable.html
 pip install "git+https://github.com:lucidrains/DALLE-pytorch.git"
 ```
+
+
+If everything installed correctly you now have access to a few new features:
+
+## Sparse Attention (CUDA 10.1 Only)
+```python
+dalle = DALLE(
+    dim = 512,
+    depth = 64,
+    heads = 8,
+    attn_types = ('full', 'sparse')  # interleave sparse and dense attention for 64 layers
+)
+```
+
+## Train on multiple GPUS at once
+You should now run all training sessions with `deepspeed` instead of `python` if you wish to make use of its distributed features.
+`deepspeed train_dalle.py <...> --distributed_backend deepspeed`
+
+## Train with floating point 16:
+`deepspeed train_dalle.py <...> --distributed_backend --deepspeed --fp16`
+
+## Train with `ZeRO` by modifying `deepspeed_config`:
+Zero stages 1-3 have been confirmed to work (for us) when using `V100`, `A100`, `RTX3090`:
+`deepspeed train_dalle.py --image_text_folder=/path/to/your/dataset --distributed_backend --deepspeed --fp16`
+
+### Stage 1
+
+### Stage 2
+
+### Stage 3
