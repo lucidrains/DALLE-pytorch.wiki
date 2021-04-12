@@ -15,13 +15,3 @@ https://github.com/lucidrains/DALLE-pytorch/wiki/Attention-Layers
 
 ## Citations
 https://github.com/lucidrains/DALLE-pytorch/wiki/Citations
-
-
-https://github.com/lucidrains/DALLE-pytorch/wiki/Installation
-
-
-
-
-## Citations
-
-https://github.com/lucidrains/DALLE-pytorch/wiki/Citations
