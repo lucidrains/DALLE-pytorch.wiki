@@ -17,6 +17,7 @@ make all install
 $ horovodrun -np 4 python train_dalle.py --image_text_folder=/path/to/your/dataset --distributed_backend horovod
 ```
 2. Run on 4 machines with 4 GPUs each:
+```
 $ horovodrun -np 16 -H server1:4,server2:4,server3:4,server4:4 python train_dalle.py --image_text_folder=/path/to/your/dataset --distributed_backend horovod
 ```
 
