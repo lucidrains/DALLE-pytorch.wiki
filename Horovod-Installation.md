@@ -25,3 +25,6 @@ $ horovodrun -np 16 -H server1:4,server2:4,server3:4,server4:4 python train_dall
 ```sh
 $ mpirun -x HOROVOD_AUTOTUNE=1 -x HOROVOD_AUTOTUNE_LOG=/tmp/autotune_log.csv ... train_dalle.py --image_text_folder=/path/to/your/dataset --distributed_backend horovod
 ```
+
+## Docker (Doesn't effect vast.ai)
+If you are inside of a docker container - make sure to check if you have a `docker0` LAN interface. If you do, you will need to follow specific instructions to ensure that this interface is ignored.  See https://horovod.readthedocs.io/en/stable/mpi.html for further details. 
