@@ -10,6 +10,13 @@ cd openmpi-4.1.0
 make all install
 ```
 
+
+If installation went well - you should be able to install horovod now:
+
+```sh
+pip install horovod
+```
+
 ## Usage
 
 1. Run a machine with 4 GPUS
