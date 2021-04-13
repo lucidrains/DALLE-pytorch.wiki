@@ -20,16 +20,17 @@ You should now run all training sessions with `deepspeed` instead of `python` if
 `deepspeed train_dalle.py <...> --distributed_backend deepspeed`
 
 ## Train with floating point 16:
-`deepspeed train_dalle.py <...> --distributed_backend --deepspeed --fp16`
+`deepspeed train_dalle.py <...> --distributed_backend deepspeed --fp16`
 
 ## Train with `ZeRO` by modifying `deepspeed_config`:
-Zero stages 1-3 have been confirmed to work (for us) when using `V100`, `A100`, `RTX3090`:
+ZeRO stages 1-3 have been confirmed to work (for us) when using `V100`, `A100`, `RTX3090`.
+ZeRO currently only works with half-precision training, so you _have to_ pass the `--fp16` flag:
 
 
 
 ## FP16
 
-To use floating-point-16, simply pass `--fp16` to `train_dalle.py`
+To use floating-point-16, simply pass `--fp16` to `train_dalle.py` (not available for `train_vae.py`)
 
 `deepspeed train_dalle.py --image_text_folder=/path/to/your/dataset --distributed_backend --deepspeed --fp16`
 
@@ -57,3 +58,16 @@ deepspeed_config = {
 ```
 
 ### Stage 3
+
+```python
+deepspeed_config = {
+    "zero_optimization": {
+        "stage": 3,
+    },
+    'train_batch_size': BATCH_SIZE,
+    'gradient_clipping': GRAD_CLIP_NORM,
+    'fp16': {
+        'enabled': args.fp16,
+    },
+}
+```
