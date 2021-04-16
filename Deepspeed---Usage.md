@@ -79,6 +79,11 @@ deepspeed_config = {
     "zero_optimization": {
         "stage": 3,
     },
+    'fp16': {
+        'enabled': args.fp16,
+        'loss_scale': 0,
+        'initial_scale_power': 15,
+    },
     [...]
 }
 ```
