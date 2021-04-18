@@ -10,3 +10,6 @@ python generate.py \
     \--outputs_dir="/path"
     \--text "an armchair in the shape of an avocado, an armchair imitating an avocado"
 ```
+
+
+see also https://github.com/lucidrains/DALLE-pytorch/wiki/CLIP-Rerank
