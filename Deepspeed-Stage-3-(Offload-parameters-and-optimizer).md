@@ -2,6 +2,7 @@
 
 ### Stage 3 (Offload parameters and optimizer)
 **Fair warning**: This stuff is experimental. If you have issues let us know in the Issues section.
+Also - many of these options will not work well or at all on anything other than stage 3.
 ```python
 deepspeed_config = {
     "zero_optimization": {
