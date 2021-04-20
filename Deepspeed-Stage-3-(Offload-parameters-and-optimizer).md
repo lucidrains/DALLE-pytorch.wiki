@@ -27,7 +27,10 @@ pip3 install deepspeed
 pip3 install dalle-pytorch
 ```
 
-## Pop!_OS 20.04
+## Pop!_OS 20.04 (see notes about 20.10)
+**At the time of this writing, 20.04 still uses `system76-cuda-10.2` and `system76-cuddn-10.2` in their "latest" release. 
+On 20.10 `system76-cuda-latest` will give you `cuda-toolkit-11.2`. As such if you're on Pop!_OS version 20.10 (not 20.04),
+then you should be sure to install `system76-cuda-11.1` and `system76-cudnn-11.1` instead.**
 ```sh
 sudo apt install system76-cuda-latest
 sudo apt install system76-cudnn-latest
@@ -37,9 +40,7 @@ sudo update-alternatives --config cuda
 # After you're done - to switch back to your original cuda-toolkit version, just run:
 sudo update-alternatives --config cuda
 ```
-**At the time of this writing, 20.04 still uses `system76-cuda-10.2` and `system76-cuddn-10.2` in their "latest" release. 
-On 20.10 `system76-cuda-latest` will give you `cuda-toolkit-11.2`. As such if you're on Pop!_OS version 20.10 (not 20.04),
-then you should be sure to install `system76-cuda-11.1` and `system76-cudnn-11.1` instead.**
+
 
 
 
