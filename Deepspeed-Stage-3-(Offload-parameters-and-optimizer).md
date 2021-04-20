@@ -1,8 +1,16 @@
-
-
 ### Stage 3 (Offload parameters and optimizer)
 **Fair warning**: This stuff is experimental. If you have issues let us know in the Issues section.
 Also - many of these options will not work well or at all on anything other than stage 3.
+
+Dependencies:
+deepspeed
+pytorch=10.2 to 11.1
+libaio-dev
+
+
+on debian, you can install libaio-dev via apt:
+`apt install -y libaio-dev`
+
 ```python
 deepspeed_config = {
     "zero_optimization": {
