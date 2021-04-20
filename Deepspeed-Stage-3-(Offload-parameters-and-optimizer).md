@@ -11,9 +11,8 @@ Dependencies:
 - python3.8.x
 - deepspeed
 - libaio-dev
-
-cudatoolkit>=10.2
-pytorch=1.8.*
+- cudatoolkit>=10.2
+- pytorch=1.8.*
 
 ## Debian
 
