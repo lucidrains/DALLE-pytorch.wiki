@@ -27,6 +27,20 @@ pip3 install deepspeed
 pip3 install dalle-pytorch
 ```
 
+## Pop!_OS 20.04
+```sh
+sudo apt install system76-cuda-latest
+sudo apt install system76-cudnn-latest
+sudo update-alternatives --config cuda
+# Choose the most recent version of cuda-toolkit-you see here. 
+
+# After you're done - to switch back to your original cuda-toolkit version, just run:
+sudo update-alternatives --config cuda
+
+
+```
+
+
 ```python
 deepspeed_config = {
     "zero_optimization": {
