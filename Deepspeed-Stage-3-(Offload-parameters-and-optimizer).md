@@ -22,27 +22,13 @@ deepspeed_config = {
         "offload_param": {
             "device": "nvme",
             "nvme_path": "/path/to/nvme/folder",
-            "buffer_count": 5,
-            "buffer_size": 1e9,
-            "max_in_cpu": 1e9
         },
         # Offload the optimizer of choice. If you have an nvme drive - you should use the nvme option.
         # Otherwise, use 'cpu' and remove the `nvme_path` line
         "offload_optimizer": {
             "device": "nvme", # options are 'none', 'cpu', 'nvme'
             "nvme_path": "/path/to/nvme/folder",
-            "buffer_count": 4,
-            "pin_memory": False,
-            "fast_init": False
         },
-    },
-    "activation_checkpointing": {
-        "partition_activations": True,
-        "cpu_checkpointing": True,
-        "contiguous_memory_optimization": True,
-        "number_checkpoints": None,
-        "synchronize_checkpoint_boundary": True,
-        "profile": False
     },
     # Override pytorch's Adam optim with `FusedAdam` (just called Adam here). Can 
     "optimizer": {
