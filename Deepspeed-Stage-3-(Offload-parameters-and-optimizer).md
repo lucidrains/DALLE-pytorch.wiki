@@ -23,7 +23,7 @@ deepspeed_config = {
             "device": "nvme",
             "nvme_path": "/path/to/nvme/folder",
             "buffer_count": 5,
-            "buffer_size": 1e8,
+            "buffer_size": 1e9,
             "max_in_cpu": 1e9
         },
         # Offload the optimizer of choice. If you have an nvme drive - you should use the nvme option.
