@@ -90,7 +90,7 @@ deepspeed_config = {
 
 
 ### Stage 3 (Offload parameters and optimizer)
-
+**Fair warning**: This stuff is experimental. If you have issues let us know in the Issues section.
 ```python
 deepspeed_config = {
     "zero_optimization": {
@@ -134,4 +134,5 @@ deepspeed_config = {
     'fp16': {
         'enabled': args.fp16,
     },
+}
 ```
