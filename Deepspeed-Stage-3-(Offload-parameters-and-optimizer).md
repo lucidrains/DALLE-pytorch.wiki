@@ -7,7 +7,6 @@ Also - many of these options will not work well or at all on anything other than
 deepspeed_config = {
     "zero_optimization": {
         "stage": 3,
-    },
     # Offload the model parameters If you have an nvme drive - you should use the nvme option. 
     # Otherwise, use 'cpu' and remove the `nvme_path` line
     "offload_param": {
@@ -25,6 +24,7 @@ deepspeed_config = {
         "buffer_count": 4,
         "pin_memory": False,
         "fast_init": False
+    },
     },
     "activation_checkpointing": {
         "partition_activations": True,
