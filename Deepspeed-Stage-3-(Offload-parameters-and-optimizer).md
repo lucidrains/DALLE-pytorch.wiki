@@ -11,7 +11,7 @@ deepspeed_config = {
     # Otherwise, use 'cpu' and remove the `nvme_path` line
     "offload_param": {
         "device": "nvme",
-        "nvme_path": "/home/samsepiol/.cache/DeepSpeed/deepspeed_param",
+        "nvme_path": "/path/to/nvme/folder",
         "buffer_count": 5,
         "buffer_size": 1e8,
         "max_in_cpu": 1e9
@@ -20,7 +20,7 @@ deepspeed_config = {
     # Otherwise, use 'cpu' and remove the `nvme_path` line
     "offload_optimizer": {
         "device": "nvme", # options are 'none', 'cpu', 'nvme'
-        "nvme_path": "/home/samsepiol/.cache/DeepSpeed/deepspeed_optim",
+        "nvme_path": "/path/to/nvme/folder",
         "buffer_count": 4,
         "pin_memory": False,
         "fast_init": False
