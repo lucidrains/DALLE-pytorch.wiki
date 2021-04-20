@@ -42,7 +42,7 @@ sudo update-alternatives --config cuda
 ```
 
 
-## Stage 3 Barebones configurations tempmlate
+## Stage 3 Barebones configuration template
 
 ```python
 deepspeed_config = {
