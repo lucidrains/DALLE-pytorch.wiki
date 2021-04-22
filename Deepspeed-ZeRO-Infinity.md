@@ -6,8 +6,6 @@
 
 Also - many of these options will not work well or at all on anything other than deepspeed "stage 3". DeepSpeed is sort of a tough install - and stage 3 is often unsupported on GPUs other than the V100 and A100. There are cards which are similar enough in architecture - the RTX2000 and RTX3000 series of cards, that _could_ work, but currently have a tough time with it.
 
-
-
 Dependencies:
 - llvm-9-dev
 - cmake
@@ -47,6 +45,8 @@ sudo update-alternatives --config cuda
 
 ## Stage 3 Barebones configuration template
 
+In your `train_dalle.py` there is a dictionary "deepspeed_config" which you need to change.
+There are far more parameters to tinker with. You can find those at [the DeepSpeed ZeRO json config documentation](https://www.deepspeed.ai/docs/config-json/#zero-optimizations-for-fp16-training)
 ```python
 deepspeed_config = {
     "zero_optimization": {
