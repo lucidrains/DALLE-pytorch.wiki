@@ -1,7 +1,11 @@
-# Stage 3 (Offload parameters and optimizer)
-**Fair warning**: This stuff is experimental. If you have issues let us know in the Issues section.
+# DeepSpeed "ZeRO Infinity" 
 
-Also - many of these options will not work well or at all on anything other than stage 3.
+## Offload parameters and optimizer to CPU and/or NVM-E drive
+
+**warning**: This stuff is experimental. If you have issues **let us know in the Issues section.** so we can help you fix it or figure it out. 
+
+Also - many of these options will not work well or at all on anything other than deepspeed "stage 3". DeepSpeed is sort of a tough install - and stage 3 is often unsupported on GPUs other than the V100 and A100. There are cards which are similar enough in architecture - the RTX2000 and RTX3000 series of cards, that _could_ work, but currently have a tough time with it.
+
 
 
 Dependencies:
@@ -11,7 +15,7 @@ Dependencies:
 - python3.8.x
 - deepspeed
 - libaio-dev
-- cudatoolkit>=10.2
+- cudatoolkit=10.2 or 11.1 # Doesn't work on 11.2 unfortunately.
 - pytorch=1.8.*
 
 ## Debian
