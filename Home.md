@@ -7,6 +7,8 @@
 ## Train with multiple GPUS and/or multiple distributed nodes.
 https://github.com/lucidrains/DALLE-pytorch/wiki/Multi-GPU-and-Multi-Node
 
+## (Experimental) Train with [Deepspeed-ZeRO-Infinity](https://github.com/lucidrains/DALLE-pytorch/wiki/Deepspeed-ZeRO-Infinity)
+
 ## Train on vast.ai.
 https://github.com/lucidrains/DALLE-pytorch/wiki/Vast.ai-Sparse-Attention
 
