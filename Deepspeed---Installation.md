@@ -55,7 +55,8 @@ https://github.com/lucidrains/DALLE-pytorch/wiki/Deepspeed---Usage
 If you want to get DeepSpeed's sparse attention running on the latest Nvidia GPUs (30XX RTX, A100), you have to install afaika87's specific version of DeepSpeed together with compatible versions of Torch and CUDA.
 
 1) Install the CUDA drivers, which are compatible to CUDA 10.1 (remove all previous Nvidia drivers and CUDA installations):
-``` sudo apt install nvidia-driver-460
+``` 
+sudo apt install nvidia-driver-460
 ```
 2) Next install the compatible versions of torch and torchvision
 ```
@@ -71,8 +72,10 @@ cd DeepSpeed;
 DS_BUILD_SPARSE_ATTN=1 ./install.sh -s;
 ```
 5) If you want to use train_dally.py, you have to add a new parameter for sparse attention:
-```ATTN_TYPES = ('full', 'sparse')
-SPARSE_ATTN = True```
+```
+ATTN_TYPES = ('full', 'sparse')
+SPARSE_ATTN = True
+```
 6) Add the new constant to the Dall-E dictionary:
 ```
     dalle_params = dict(
@@ -89,6 +92,8 @@ SPARSE_ATTN = True```
     )
 ```
 7) Finally, you are hopefully able to train faster with DeepSpeed's sparse attention!
-```deepspeed train_dalle.py --image_text_folder my-text-image-folder --truncate_captions=True --random_resize_crop_lower_ratio 0.9 --taming --fp16 --deepspeed```
+```
+deepspeed train_dalle.py --image_text_folder my-text-image-folder --truncate_captions=True --random_resize_crop_lower_ratio 0.9 --taming --fp16 --deepspeed
+```
 
 Note: You cannot use Zero optimization above 3 with sparse attention on.
