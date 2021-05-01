@@ -96,4 +96,4 @@ SPARSE_ATTN = True
 deepspeed train_dalle.py --image_text_folder my-text-image-folder --truncate_captions=True --random_resize_crop_lower_ratio 0.9 --taming --fp16 --deepspeed
 ```
 
-Note: You cannot use Zero optimization above 3 with sparse attention on.
+Note: You cannot use Zero optimization above 2 with sparse attention on.
