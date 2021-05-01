@@ -48,3 +48,47 @@ pip install "git+https://github.com:lucidrains/DALLE-pytorch.git"
 If all went well - continue to the following:
 
 https://github.com/lucidrains/DALLE-pytorch/wiki/Deepspeed---Usage
+
+
+## If the above routine does not work, try the following:
+
+If you want to get DeepSpeed's sparse attention running on the latest Nvidia GPUs (30XX RTX, A100), you have to install afaika87's specific version of DeepSpeed together with compatible versions of Torch and CUDA.
+
+1) Install the CUDA drivers, which are compatible to CUDA 10.1 (remove all previous Nvidia drivers and CUDA installations):
+``` sudo apt install nvidia-driver-460
+```
+2) Next install the compatible versions of torch and torchvision
+```
+pip install torch==1.8.1+cu111 torchvision==0.9.1+cu111 torchaudio==0.8.1 -f https://download.pytorch.org/whl/torch_stable.html
+```
+3) Next, clone the DeepSpeed version of which is compatible with the latest Nvidia GPUs:
+```
+git clone --single-branch --branch sparse_triton_support https://github.com/afiaka87/DeepSpeed.git
+```
+4) After that, you have to install DeepSpeed with the Sparse attention tag:
+```
+cd DeepSpeed;
+DS_BUILD_SPARSE_ATTN=1 ./install.sh -s;
+```
+5) If you want to use train_dally.py, you have to add a new parameter for sparse attention:
+```ATTN_TYPES = ('full', 'sparse')
+SPARSE_ATTN = True```
+6) Add the new constant to the Dall-E dictionary:
+```
+    dalle_params = dict(
+        num_text_tokens=tokenizer.vocab_size,
+        text_seq_len=TEXT_SEQ_LEN,
+        dim=MODEL_DIM,
+        depth=DEPTH,
+        heads=HEADS,
+        dim_head=DIM_HEAD,
+        reversible=REVERSIBLE,
+        loss_img_weight=LOSS_IMG_WEIGHT,
+        attn_types = ATTN_TYPES,
+        sparse_attn=SPARSE_ATTN
+    )
+```
+7) Finally, you are hopefully able to train faster with DeepSpeed's sparse attention!
+```deepspeed train_dalle.py --image_text_folder my-text-image-folder --truncate_captions=True --random_resize_crop_lower_ratio 0.9 --taming --fp16 --deepspeed```
+
+Note: You cannot use Zero optimization above 3 with sparse attention on.
