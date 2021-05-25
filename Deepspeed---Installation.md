@@ -71,11 +71,11 @@ pip install ./ --no-cache-dir
 ```
 4) Next, clone the DeepSpeed version of which is compatible with the latest Nvidia GPUs and change the requirements to triton==1.0.0:
 ```
-nano requirements/requirements-sparse_attn.txt
+git clone --single-branch --branch sparse_triton_support https://github.com/afiaka87/DeepSpeed.git
 ```
 and then
 ```
-git clone --single-branch --branch sparse_triton_support https://github.com/afiaka87/DeepSpeed.git
+nano requirements/requirements-sparse_attn.txt
 ```
 5) After that, you have to install DeepSpeed with the Sparse attention tag:
 ```
