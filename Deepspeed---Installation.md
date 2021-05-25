@@ -50,7 +50,7 @@ If all went well - continue to the following:
 https://github.com/lucidrains/DALLE-pytorch/wiki/Deepspeed---Usage
 
 
-## If the above routine does not work, try the following:
+## For the latest Nvidia GPUs (3090, 3080, 3070, 3060 RTX), try the following:
 
 If you want to get DeepSpeed's sparse attention running on the latest Nvidia GPUs (30XX RTX, A100), you have to install afaika87's specific version of DeepSpeed together with compatible versions of Torch and CUDA.
 
