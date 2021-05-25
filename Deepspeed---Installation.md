@@ -62,38 +62,38 @@ sudo apt install nvidia-driver-460
 ```
 pip install torch==1.8.1+cu111 torchvision==0.9.1+cu111 torchaudio==0.8.1 -f https://download.pytorch.org/whl/torch_stable.html
 ```
-3) Next, clone the DeepSpeed version of which is compatible with the latest Nvidia GPUs:
+3) Then you need to install the triton version which is compatible to the latest Nvidia GPUs:
+```
+git clone https://github.com/ptillet/triton.git;
+cd triton;
+git checkout a598fba0
+pip install ./ --no-cache-dir
+```
+4) Next, clone the DeepSpeed version of which is compatible with the latest Nvidia GPUs and change the requirements to triton==1.0.0:
+```
+nano requirements/requirements-sparse_attn.txt
+```
+and then
 ```
 git clone --single-branch --branch sparse_triton_support https://github.com/afiaka87/DeepSpeed.git
 ```
-4) After that, you have to install DeepSpeed with the Sparse attention tag:
+5) After that, you have to install DeepSpeed with the Sparse attention tag:
 ```
 cd DeepSpeed;
 DS_BUILD_SPARSE_ATTN=1 ./install.sh -s;
 ```
-5) If you want to use train_dally.py, you have to add a new parameter for sparse attention:
+if the above build does not work (especially on 30XX GPUs), just try this command:
+```
+DS_BUILD_SPARSE_ATTN=1 pip install ./ --no-cache-dir
+```
+6) If you want to use train_dally.py, you have to add a new parameter for sparse attention:
 ```
 ATTN_TYPES = ('full', 'sparse')
 SPARSE_ATTN = True
 ```
-6) Add the new constant to the Dall-E dictionary:
+7) Finally, you are hopefully able to train faster with DeepSpeed's sparse attention with the following arguments:
 ```
-    dalle_params = dict(
-        num_text_tokens=tokenizer.vocab_size,
-        text_seq_len=TEXT_SEQ_LEN,
-        dim=MODEL_DIM,
-        depth=DEPTH,
-        heads=HEADS,
-        dim_head=DIM_HEAD,
-        reversible=REVERSIBLE,
-        loss_img_weight=LOSS_IMG_WEIGHT,
-        attn_types = ATTN_TYPES,
-        sparse_attn=SPARSE_ATTN
-    )
-```
-7) Finally, you are hopefully able to train faster with DeepSpeed's sparse attention!
-```
-deepspeed train_dalle.py --image_text_folder my-text-image-folder --truncate_captions=True --random_resize_crop_lower_ratio 0.9 --taming --fp16 --deepspeed
+deepspeed train_dalle.py --image_text_folder my-text-image-folder --truncate_captions=True --random_resize_crop_lower_ratio 0.9 --taming --attn_types=sparse --fp16 --deepspeed
 ```
 
 Note: You cannot use Zero optimization above 2 with sparse attention on.
