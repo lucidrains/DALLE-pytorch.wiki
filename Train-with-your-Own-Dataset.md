@@ -1,0 +1,1 @@
+I want to train the dataset on Google's quickDraw set of vector drawings,
